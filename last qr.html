@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Presentation</title>
+
+<style>
+/* ---------- BASIC RESET ---------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  width:100vw;
+  overflow:hidden;
+}
+
+/* ---------- COMMON PAGE STYLE ---------- */
+.page{
+  display:none;
+  height:100vh;
+  width:100vw;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ---------- PAGE 1 (PASSWORD) ---------- */
+#page1{
+  display:flex;
+  background:#ffc0cb;
+}
+
+.password-box{
+  background:#6b4b4b;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  color:white;
+}
+
+.password-box input{
+  margin-top:15px;
+  padding:10px;
+  width:200px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  text-align:center;
+}
+
+/* ---------- PAGE 2 (CENTER CARD) ---------- */
+#page2{
+  background:#ffc0cb;
+  display:flex;
+}
+
+.center-card{
+  background:rgba(0,0,0,0.5);
+  padding:40px;
+  border-radius:25px;
+  color:white;
+  text-align:center;
+}
+.background{
+  background-image: url("https://i.postimg.cc/ZnL9n4wW/pic2_jpg.jpg"); /* OR full URL */
+  background-size: cover;
+  background-position: center;
+  min-height:95vh;
+  min-width:200vh;
+  background-repeat: no-repeat;
+}
+
+/* ---------- PAGE 3 (TEXT ONLY CENTER) ---------- */
+#page3{
+  background:#ffb6c1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* ---------- PAGE 4 (TOP TEXT + CENTER IMAGE) ---------- */
+#page4{
+  background:#ffb6c1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+#page4 h2{
+  margin-top:30px;
+}
+
+#page4 img{
+  margin-top:40px;
+  max-width:300px;
+  border-radius:20px;
+}
+
+/* ---------- NAV BUTTONS ---------- */
+.nav{
+  margin-top:20px;
+}
+
+button{
+  padding:10px 20px;
+  margin:5px;
+  border:none;
+  border-radius:20px;
+  background:hotpink;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- PAGE 1 ---------- -->
+<div class="page" id="page1">
+  <div class="password-box">
+    <h2>Enter Password</h2>
+    <input type="password" id="pass" placeholder="Password" oninput="checkPassword()">
+  </div>
+</div>
+
+<!-- ---------- PAGE 2 ---------- -->
+<div class="page" id="page2">
+<div class="backgound">
+  <div class="center-card">
+    <h1>Happy Birthday 🎂</h1>
+    <p>Mere Billu 💖</p>
+
+    <div class="nav">
+      <button onclick="nextPage()">Next →</button>
+    </div>
+  </div>
+ </div>
+</div>
+
+<!-- ---------- PAGE 3 ---------- -->
+<div class="page" id="page3">
+  <h1><b> happy birth day mere pyarri bhena </b></h1>
+ <p></p> <h3> appko appke janam din ke hardi sukav naye mai 
+assha krta hu app apne birthday par mujhe accha gift de kyuki app to 
+lengi nhi.... abb agle pg pr jaiye billi ji </h3>
+
+  <div class="nav">
+    <button onclick="prevPage()">← Back</button>
+    <button onclick="nextPage()">Next →</button>
+  </div>
+</div>
+
+<!-- ---------- PAGE 4 ---------- -->
+<div class="page" id="page4">
+  <h1 style="color: red;">kasia laga mere mjk😁😁, agay aur hai isiliye kripa krke qr scan kre</h1>
+  <img src="https://i.postimg.cc/rsrSZKLG/Untitled_1.png">
+
+  <div class="nav">
+    <button onclick="prevPage()">← Back</button>
+  </div>
+</div>
+
+<script>
+let currentPage = 0;
+const correctPassword = "24/01/2011";
+const pages = document.querySelectorAll(".page");
+
+function showPage(n){
+  pages.forEach(p => p.style.display = "none");
+  pages[n].style.display = "flex";
+  currentPage = n;
+}
+
+function checkPassword(){
+  const input = document.getElementById("pass").value;
+
+  if(input === correctPassword){
+    showPage(1);   // open page 2
+  } else {
+    alert("Wrong password");
+  }
+}
+
+function nextPage(){
+  showPage(currentPage + 1);
+}
+
+function prevPage(){
+  showPage(currentPage - 1);
+}
+
+showPage(0);
+</script>
+
+</body>
+</html>
